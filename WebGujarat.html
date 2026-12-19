@@ -1,0 +1,723 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGujarat - GK &amp; Information Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; line-height: 1.6; }
+
+    /* Top Brand Bar */
+    .top-brand {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2563eb;
+      background: #facc15;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+    }
+    .brand-name span { color: #dc2626; }
+    .brand-tag {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Navigation Bar with Dropdown */
+    nav {
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav-item { position: relative; }
+    nav button, .nav-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    nav button.active, nav button:hover, .nav-item:hover > button {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      padding: 6px 0;
+      margin-top: 4px;
+      z-index: 300;
+      border: 1px solid #e2e8f0;
+    }
+    .nav-item:hover .dropdown-menu,
+    .dropdown-menu.open {
+      display: block;
+    }
+    .dropdown-menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #1e293b;
+      border: none;
+      border-radius: 0;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .dropdown-menu button:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* Hero Banner */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      text-align: center;
+      padding: 32px 16px 26px;
+    }
+    .hero-logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #facc15;
+      margin-bottom: 10px;
+      background: #facc15;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 28px; margin-bottom: 6px; }
+    header p { font-size: 14px; opacity: 0.92; max-width: 640px; margin: 0 auto 14px; }
+
+    /* Social Media Buttons */
+    .social-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+    }
+    .social-btn {
+      text-decoration: none; color: #fff; padding: 8px 16px; border-radius: 20px;
+      font-size: 13px; font-weight: 600; transition: transform 0.2s, opacity 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .yt { background: #ff0000; }
+    .ig { background: #e1306c; }
+    .tg { background: #0088cc; }
+    .fb { background: #1877f2; }
+
+    .container { max-width: 960px; margin: 24px auto; padding: 0 15px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Search & Filter */
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .controls input, .controls select {
+      padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 14px; background: #fff;
+    }
+    .controls input { flex: 1; min-width: 240px; }
+
+    /* Cards & Layout */
+    .card {
+      background: #fff; padding: 18px; border-radius: 10px;
+      margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .cat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+    .cat-card h4 { color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+    .cat-card p { font-size: 12px; color: #475569; }
+
+    .badge {
+      display: inline-block; background: #dbeafe; color: #1e40af;
+      font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 4px; margin-bottom: 6px;
+    }
+    .card h3 { color: #0f172a; margin-bottom: 8px; font-size: 18px; }
+    .highlight-list { padding-left: 18px; }
+    .highlight-list li { margin-bottom: 8px; font-size: 14px; }
+
+    .answer {
+      display: none; margin-top: 10px; padding: 10px 12px;
+      background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 4px;
+      font-size: 14px;
+    }
+    .btn {
+      margin-top: 8px; background: #0f766e; color: #fff; border: none;
+      padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .btn:hover { background: #115e59; }
+    .btn-secondary { background: #2563eb; }
+    .btn-secondary:hover { background: #1d4ed8; }
+
+    /* MCQ Quiz Options */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin-top: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .quiz-opt:hover { background: #eff6ff; border-color: #2563eb; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; }
+
+    /* Photo & Info Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+    }
+    .info-card {
+      background: #fff; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .info-card img { width: 100%; height: 180px; object-fit: cover; background: #e2e8f0; }
+    .info-card-body { padding: 15px; }
+    .info-card-body h3 { font-size: 17px; margin-bottom: 6px; color: #1e3a8a; }
+    .info-card-body p { font-size: 14px; color: #475569; margin-bottom: 10px; }
+    .info-card-body a {
+      display: inline-block; text-decoration: none; background: #2563eb;
+      color: #fff; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 600;
+    }
+    .info-card-body a:hover { background: #1d4ed8; }
+
+    /* Form Box */
+    .form-box input, .form-box textarea, .form-box select {
+      width: 100%; padding: 10px; margin-bottom: 10px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 13px;
+      margin-top: 32px;
+    }
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Logo + Website Name Bar -->
+  <div class="top-brand">
+    <img class="brand-logo" src="images/wg.jfif" alt="WebGujarat Logo" onerror="this.src='https://via.placeholder.com/150/facc15/0f172a?text=WG'" />
+    <div class="brand-text">
+      <div class="brand-name">Web<span>Gujarat</span></div>
+      <div class="brand-tag">GK &amp; Gujarat Information Portal</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <div class="nav-item">
+      <button class="tab-btn active" onclick="switchTab('homeSection', this)">Home</button>
+    </div>
+
+    <div class="nav-item">
+      <button type="button" onclick="toggleDropdown(event)">GK Subjects &#9662;</button>
+      <div class="dropdown-menu" id="subjectsDropdown">
+        <button onclick="openSubject('History & Culture')">History &amp; Culture</button>
+        <button onclick="openSubject('Geography')">Geography</button>
+        <button onclick="openSubject('Gujarati Literature')">Gujarati Literature</button>
+        <button onclick="openSubject('Gujarati Grammar')">Gujarati Grammar</button>
+        <button onclick="openSubject('Computer & Technology')">Computer &amp; Technology</button>
+        <button onclick="openSubject('Indian Polity')">Indian Polity</button>
+        <button onclick="openSubject('English Grammar & Language')">English Grammar &amp; Language</button>
+        <button onclick="openSubject('General Science')">General Science</button>
+        <button onclick="openSubject('Quantitative Aptitude')">Quantitative Aptitude</button>
+        <button onclick="openSubject('Reasoning')">Reasoning</button>
+        <button onclick="openSubject('Sports & Awards')">Sports &amp; Awards</button>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <button class="tab-btn" onclick="switchTab('gallerySection', this)">Photos &amp; Info</button>
+    </div>
+
+    <div class="nav-item">
+      <button class="tab-btn" onclick="switchTab('aboutSection', this)">About</button>
+    </div>
+
+    <div class="nav-item">
+      <button class="tab-btn" onclick="switchTab('addSection', this)">+ Add New Post</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <img class="hero-logo" src="images/wg.jfif" alt="WebGujarat Logo" onerror="this.src='https://via.placeholder.com/150/facc15/0f172a?text=WG'" />
+    <h1>WebGujarat</h1>
+    <p>General Knowledge, Educational Updates, Photos, and Official Social Media Channels</p>
+
+    <!-- Replace href links with your real channel/profile links -->
+    <div class="social-links">
+      <a class="social-btn yt" href="https://www.youtube.com/@WebGujarat" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-btn ig" href="https://www.instagram.com/web_gujarat?avpt=aDUzMng0OWkwOG4z" target="_blank" rel="noopener">Instagram</a>
+      <a class="social-btn tg" href="https://t.me/+yTXVPA2kAK4wMTk1" target="_blank" rel="noopener">Telegram</a>
+      <a class="social-btn fb" href="https://www.facebook.com/share/1JjxoMCsbj/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- HOME SECTION -->
+    <div id="homeSection" class="section active">
+      <div class="card">
+        <h3>Quick Search</h3>
+        <div class="controls" style="margin-bottom: 0;">
+          <input type="text" id="homeSearchInput" placeholder="Search any GK topic" onkeydown="if(event.key==='Enter') runHomeSearch()" />
+          <button class="btn btn-secondary" style="margin-top:0;" onclick="runHomeSearch()">Search</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Current Topics</span>
+        <h3>રાષ્ટ્રીય અને ગુજરાતની મહત્વની ઘટનાઓ (National & Gujarat Events) 2027</h3>
+        <ul class="highlight-list">
+          <li><strong>પ્રજાસત્તાક દિવસ ૨૦૨૭ (78th Republic Day):</strong> ૨૬ જાન્યુઆરીના રોજ નવી દિલ્હીના કર્તવ્ય પથ પર યોજાનારી પરેડ, તેના મુખ્ય અતિથિ (Chief Guest), અને ગુજરાતની ઝાંખી (Tableau) ની થીમ.</li>
+          <li><strong>આંતરરાષ્ટ્રીય પતંગ મહોત્સવ ૨૦૨૭(International Kite Festival):</strong> અમદાવાદના સાબરમતી રિવરફ્રન્ટ સહિત ગુજરાતના વિવિધ શહેરોમાં ઉજવાતો ઉત્તરાયણ અને પતંગ મહોત્સવ.</li>
+          <li><strong>રાષ્ટ્રીય યુવા દિવસ (National Youth Day):</strong> ૧૨ જાન્યુઆરીએ સ્વામી વિવેકાનંદની જન્મજયંતિ નિમિત્તે યોજાનાર રાષ્ટ્રીય યુવા મહોત્સવ.
+         </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Popular GK Categories</h3>
+        <p style="font-size: 14px; color: #475569;">સામાન્ય જ્ઞાન (GK) ના પ્રશ્નો ફિલ્ટર કરવા માટે કોઈપણ વિષય પર ક્લિક કરો:</p>
+        <div class="cat-grid">
+          <div class="cat-card" onclick="openSubject('Geography')">
+            <h4>Geography</h4>
+            <p>Rivers, states, peaks &amp; maps</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('General Science')">
+            <h4>General Science</h4>
+            <p>Physics, chemistry, biology &amp; space</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('History & Culture')">
+            <h4>History &amp; Culture</h4>
+            <p>Heritage, freedom movement &amp; art</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('Indian Polity')">
+            <h4>Indian Polity</h4>
+            <p>Constitution, governance &amp; rights</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('Gujarati Literature')">
+            <h4>Gujarati Literature</h4>
+            <p>Kavi, lekhak, rachnao &amp; sahitya</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('Computer & Technology')">
+            <h4>Computer &amp; Technology</h4>
+            <p>Basics, networking, OS &amp; IT</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('Quantitative Aptitude')">
+            <h4>Quantitative Aptitude</h4>
+            <p>Maths shortcuts, ratio &amp; percentage</p>
+          </div>
+          <div class="cat-card" onclick="openSubject('Reasoning')">
+            <h4>Reasoning</h4>
+            <p>Series, puzzles, logic &amp; coding</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GK QUESTIONS SECTION -->
+    <div id="gkSection" class="section">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search GK questions..." onkeyup="renderGK()" />
+        <select id="categoryFilter" onchange="renderGK()">
+          <option value="All">All Categories</option>
+          <option value="History & Culture">History &amp; Culture</option>
+          <option value="Geography">Geography</option>
+          <option value="Gujarati Literature">Gujarati Literature</option>
+          <option value="Gujarati Grammar">Gujarati Grammar</option>
+          <option value="Computer & Technology">Computer &amp; Technology</option>
+          <option value="Indian Polity">Indian Polity</option>
+          <option value="English Grammar & Language">English Grammar &amp; Language</option>
+          <option value="General Science">General Science</option>
+          <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+          <option value="Reasoning">Reasoning</option>
+          <option value="Sports & Awards">Sports &amp; Awards</option>
+        </select>
+      </div>
+      <div id="gkList"></div>
+    </div>
+
+    <!-- PHOTOS & INFORMATION SECTION -->
+    <div id="gallerySection" class="section">
+      <div class="grid" id="galleryGrid"></div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <div id="aboutSection" class="section">
+      <div class="card">
+        <h3>About WebGujarat</h3>
+        <p>Welcome to WebGujarat - our free knowledge platform. Here you will find exam-oriented GK notes, study updates, visual infographics, and direct links to our YouTube videos and social channels.</p>
+      </div>
+      <div class="card">
+        <h3>Connect With All Our Accounts</h3>
+        <p style="margin-bottom: 10px;">Follow us across platforms for daily updates:</p>
+        <ul style="padding-left: 20px;">
+          <li><strong>YouTube Channel:</strong> <a href="https://www.youtube.com/@WebGujarat" target="_blank" rel="noopener">Subscribe for Video Classes</a></li>
+          <li><strong>Instagram Page:</strong> <a href="https://www.instagram.com/web_gujarat?avpt=aDUzMng0OWkwOG4z" target="_blank" rel="noopener">Follow for Daily GK Reels &amp; Posts</a></li>
+          <li><strong>Telegram Group:</strong> <a href="https://t.me/+yTXVPA2kAK4wMTk1" target="_blank" rel="noopener">Join for Free PDFs &amp; Notes</a></li>
+          <li><strong>Facebook Page:</strong> <a href="https://www.facebook.com/share/1JjxoMCsbj/" target="_blank" rel="noopener">Follow Community Updates</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ADD NEW POST SECTION -->
+    <div id="addSection" class="section">
+      <div class="card form-box">
+        <h3>Add New GK Question</h3>
+        <select id="newCat">
+          <option value="History & Culture">History &amp; Culture</option>
+          <option value="Geography">Geography</option>
+          <option value="Gujarati Literature">Gujarati Literature</option>
+          <option value="Gujarati Grammar">Gujarati Grammar</option>
+          <option value="Computer & Technology">Computer &amp; Technology</option>
+          <option value="Indian Polity">Indian Polity</option>
+          <option value="English Grammar & Language">English Grammar &amp; Language</option>
+          <option value="General Science">General Science</option>
+          <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+          <option value="Reasoning">Reasoning</option>
+          <option value="Sports & Awards">Sports &amp; Awards</option>
+        </select>
+        <input type="text" id="newQ" placeholder="Enter Question..." />
+        <textarea id="newA" rows="3" placeholder="Enter Answer..."></textarea>
+        <button class="btn" onclick="addGK()">Save GK Question</button>
+      </div>
+
+      <div class="card form-box">
+        <h3>Add Photo &amp; Information Card</h3>
+        <input type="text" id="newTitle" placeholder="Title (e.g., Statue of Unity)" />
+        <input type="text" id="newImg" placeholder="Image URL (https://...)" />
+        <textarea id="newDesc" rows="3" placeholder="Write short information..."></textarea>
+        <input type="text" id="newLink" placeholder="YouTube or Reference Link (optional)" />
+        <button class="btn" onclick="addPhotoInfo()">Save Photo &amp; Info</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div>&copy; 2026 WebGujarat | Free Educational Website</div>
+    <div class="footer-links">
+      <a href="#privacy" onclick="openTabById('aboutSection'); return false;">Privacy Policy</a>
+      <a href="#disclaimer" onclick="openTabById('aboutSection'); return false;">Disclaimer</a>
+    </div>
+  </footer>
+
+  <script>
+    const defaultGK = [
+      // 1. History & Culture
+      { category: "History & Culture", question: "દાંડીકૂચ ક્યારે શરૂ થઈ હતી?", answer: "દાંડીકૂચ ૧૨ માર્ચ ૧૯૩૦ના રોજ સાબરમતી આશ્રમથી શરૂ થઈ હતી." },
+      { category: "History & Culture", question: "મોઢેરાનું સૂર્ય મંદિર કયા વંશના શાસન દરમિયાન બંધાયું હતું?", answer: "મોઢેરાનું સૂર્ય મંદિર સોલંકી વંશના રાજા ભીમદેવ પહેલાના સમયમાં બંધાયું હતું." },
+
+      // 2. Geography
+      { category: "Geography", question: "ભારતની સૌથી લાંબી પશ્ચિમ તરફ વહેતી નદી કઈ છે?", answer: "નર્મદા ભારતની સૌથી લાંબી પશ્ચિમ તરફ વહેતી નદી છે (લંબાઈ આશરે ૧,૩૧૨ કિમી)." },
+      { category: "Geography", question: "વિશ્વનો સૌથી ઊંચો પર્વત શિખર કયો છે?", answer: "માઉન્ટ એવરેસ્ટ વિશ્વનો સૌથી ઊંચો પર્વત શિખર છે." },
+
+      // 3. Gujarati Literature
+      { category: "Gujarati Literature", question: "ગુજરાતી સાહિત્યમાં 'કવિ કાંત' તરીકે કોણ જાણીતા છે?", answer: "મણિશંકર રત્નજી ભટ્ટ 'કવિ કાંત' તરીકે જાણીતા છે." },
+      { category: "Gujarati Literature", question: "'સત્યના પ્રયોગો' આત્મકથા કોણે લખી છે?", answer: "'સત્યના પ્રયોગો' આત્મકથા મહાત્મા ગાંધીજીએ લખી છે." },
+
+      // 4. Gujarati Grammar
+      { category: "Gujarati Grammar", question: "'સૂર્ય' શબ્દનો સમાનાર્થી શબ્દ કયો છે?", answer: "'સૂર્ય' શબ્દનો સમાનાર્થી શબ્દ 'રવિ', 'ભાસ્કર' અથવા 'દિનકર' થાય." },
+      { category: "Gujarati Grammar", question: "'ઉદય' શબ્દનો વિરુદ્ધાર્થી શબ્દ શું થાય?", answer: "'ઉદય' શબ્દનો વિરુદ્ધાર્થી શબ્દ 'અસ્ત' થાય." },
+
+      // 5. Computer & Technology
+      { category: "Computer & Technology", question: "CPU નું પૂરું નામ શું છે?", answer: "CPU નું પૂરું નામ Central Processing Unit છે." },
+      { category: "Computer & Technology", question: "કમ્પ્યુટરના 'મગજ' તરીકે કયો ભાગ ઓળખાય છે?", answer: "CPU ને કમ્પ્યુટરના 'મગજ' તરીકે ઓળખવામાં આવે છે." },
+
+      // 6. Indian Polity
+      { category: "Indian Polity", question: "ભારતીય બંધારણના ઘડવૈયા તરીકે કોને ઓળખવામાં આવે છે?", answer: "ડૉ. ભીમરાવ આંબેડકરને ભારતીય બંધારણના ઘડવૈયા તરીકે ઓળખવામાં આવે છે." },
+      { category: "Indian Polity", question: "ભારતીય બંધારણ ક્યારે અમલમાં આવ્યું હતું?", answer: "ભારતીય બંધારણ ૨૬ જાન્યુઆરી ૧૯૫૦ના રોજ અમલમાં આવ્યું હતું." },
+
+      // 7. English Grammar & Language
+      { category: "English Grammar & Language", question: "'Book' શબ્દનું બહુવચન (Plural) અંગ્રેજીમાં શું થાય?", answer: "'Book' શબ્દનું બહુવચન 'Books' થાય." },
+      { category: "English Grammar & Language", question: "'Happy' શબ્દનો વિરુદ્ધાર્થી (Opposite) અંગ્રેજીમાં શું થાય?", answer: "'Happy' શબ્દનો વિરુદ્ધાર્થી 'Sad' થાય." },
+
+      // 8. General Science
+      { category: "General Science", question: "પ્રકાશસંશ્લેષણ દરમિયાન વનસ્પતિ વાતાવરણમાંથી કયો વાયુ લે છે?", answer: "પ્રકાશસંશ્લેષણ દરમિયાન વનસ્પતિ કાર્બન ડાયોક્સાઈડ (CO₂) વાયુ લે છે." },
+      { category: "General Science", question: "પાણીનો રાસાયણિક સંકેત શું છે?", answer: "પાણીનો રાસાયણિક સંકેત H₂O છે." },
+
+      // 9. Quantitative Aptitude
+      { category: "Quantitative Aptitude", question: "૪૦૦ ના ૨૫% કેટલા થાય?", answer: "૪૦૦ ના ૨૫% એટલે 400 × 25 / 100 = ૧૦૦ થાય." },
+      { category: "Quantitative Aptitude", question: "૧૫ × ૧૨ નો ગુણાકાર કેટલો થાય?", answer: "૧૫ × ૧૨ નો ગુણાકાર ૧૮૦ થાય." },
+
+      // 10. Reasoning
+      { category: "Reasoning", question: "શ્રેણી પૂર્ણ કરો: ૨, ૪, ૮, ૧૬, ?", answer: "દરેક સંખ્યા ૨ વડે ગુણાય છે, તેથી આગળની સંખ્યા ૩૨ આવે." },
+      { category: "Reasoning", question: "જો સોમવાર પછી ત્રીજો દિવસ ગુરુવાર હોય, તો બુધવાર પછી બીજો દિવસ કયો આવે?", answer: "બુધવાર પછી બીજો દિવસ શુક્રવાર આવે." },
+
+      // 11. Sports & Awards
+      { category: "Sports & Awards", question: "ભારતનો સર્વોચ્ચ રમતગમત પુરસ્કાર કયો છે?", answer: "મેજર ધ્યાનચંદ ખેલ રત્ન પુરસ્કાર ભારતનો સર્વોચ્ચ રમતગમત પુરસ્કાર છે." },
+      { category: "Sports & Awards", question: "ઓલિમ્પિક રમતો સામાન્ય રીતે કેટલા વર્ષે યોજાય છે?", answer: "ઓલિમ્પિક રમતો સામાન્ય રીતે દર ૪ વર્ષે યોજાય છે." }
+    ];
+
+    const defaultGallery = [
+      {
+        title: "સંપૂર્ણ ગુજરાતી સાહિત્ય",
+        image: "images/1.jpg",
+        description: " ગુજરાતના સાહિત્યકારો વિશે સંપૂર્ણ માહિતી આપવામાં આવેલ છે. જેમકે કવિઓના ઉપનામો, તેમની બધીજ કૃતિઓ અને પંક્તિઓ વગેરે...",
+        link: "https://youtube.com/playlist?list=PLpH_E00AmFLKt3M68Q93pglE1uQAa9k93&si=61wcV3r5khdsemqk"
+      },
+      {
+        title: " All Types Of Vacancy 2027",
+        image: "images/2.jpg",
+        description: "કોઈપણ પ્રકારની ભરતીની સંપૂર્ણ માહિતી આપવામાં આવેલ છે. જેમકે, ફોર્મ ભરવાની રીત, જરૂરી ડોક્યુમેન્ટ, સિલેબસ, હોલ ટિકિટ વગેરે...",
+        link: "https://youtube.com/playlist?list=PLSqFeT1_S0aY&si=fcaiAyJOwKQV_82F"
+      },
+      {
+        title: "CCE Model Papers",
+        image: "images/3.jpg",
+        description: "આ વિડીઓમાં મોડેલ પેપરની સાથે CCE Examની સંપૂર્ણ માહિતી, સિલેબસનાં ટોપિક્સ મુજબ વીડિઓ પણ આપવામાં આવેલ છે.",
+        link: "https://youtube.com/playlist?list=PLaQJHWlS0IIM&si=_bShdJP2p5XovvIF"
+      },
+      {
+        title: "ગુજરાતી વ્યાકરણ",
+        image: "images/4.jpg",
+        description: "આ વિડીઓમાં ગુજરાતી વ્યાકરણ તમામ મુદ્દાઓ સમજુતી સાથે આપવામાં આવેલ છે. જેમકે, સંજ્ઞા, સમાસ, સર્વનામ, વિશેષણ, અલંકાર વગેરે...",
+        link: "https://youtube.com/playlist?list=PLpH_E00AmFLLN6b7wUrYjThHtHZZD92dF&si=n743vSyb46j1y6Wp"
+      },
+      {
+        title: "દિન વિશેષ જાન્યુઆરી થી ડિસેમ્બર",
+        image: "images/5.jpg",
+        description: "દિન વિશેષનાં વિડીઓમાં મહત્વનાં દિવસો, વ્યક્તિઓનાં જન્મ-અવસાનની માહિતી, ઘટનાઓ વિશે માહિતી આપવામાં આવેલ છે.",
+        link: "https://youtube.com/playlist?list=PLpH_E00AmFLKJUM71yLVE8rDNBT3xA2OG&si=f88t0xxMHKbDFlf7"
+      },
+      {
+        title: "કમ્પ્યુટરનાં IMP પ્રશ્નો",
+        image: "images/6.jpg",
+        description: "આ વિડીઓમાં કમ્પ્યુટરનાં નાના - નાના મુદ્દાઓ અને પરીક્ષામાં પુછાય શકે તેવા IMP પ્રશ્નો આપવામાં આવેલાં છે.",
+        link: "https://youtube.com/playlist?list=PLpH_E00AmFLKvwyTYV4jKgHkVfMpJBaCe&si=2sPLCp6dzpPpg5q7"
+      },
+      {
+        title: "Confusion Points",
+        image: "images/7.jpg",
+        description: "ગુજરાતનાં જીલ્લાઓ, વારસો, ઈતિહાસ, રમતગમત, સાહિત્ય, પંચાયતી રાજ વગેરે જેવાં મુદ્દાઓ આધારીત વિડીઓ આપવામાં આવેલાં છે.",
+        link: "https://youtube.com/playlist?list=PLpH_E00AmFLJXkkOcKkLfDJdt6HG1bbQ9&si=veUI6zPW2db0jFh8"
+      },
+      {
+        title: "સામાન્ય માહિતી : ભારત અને ગુજરાત",
+        image: "images/8.jpg",
+        description: "આ વિડીઓમાં વિશ્વ, ભારત અને ગુજરાતનાં મુદ્દાઓ આધારીત સામાન્ય માહિતી આપવામાં આવેલ છે. દેશ, રાજ્યોની માહિતી વગેરે... ",
+        link: "https://youtube.com/playlist?list=PLpH_E00AmFLI36IPSCDxF_HJINQ6pLha2&si=T-6TXucZeuMVbsV5"
+      }
+    ];
+
+    let gkData = JSON.parse(localStorage.getItem("webgujarat_gk_data_v4")) || defaultGK;
+    let galleryData = JSON.parse(localStorage.getItem("webgujarat_gallery_data_v2")) || defaultGallery;
+
+    function openTabById(sectionId) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.getAttribute("onclick") && btn.getAttribute("onclick").includes(sectionId)) {
+          btn.classList.add("active");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(sectionId, btnEl) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("subjectsDropdown").classList.remove("open");
+    }
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById("subjectsDropdown").classList.toggle("open");
+    }
+
+    document.addEventListener("click", () => {
+      const dd = document.getElementById("subjectsDropdown");
+      if (dd) dd.classList.remove("open");
+    });
+
+    function openSubject(categoryName) {
+      document.getElementById("categoryFilter").value = categoryName;
+      document.getElementById("searchInput").value = "";
+      renderGK();
+      openTabById("gkSection");
+    }
+
+    function runHomeSearch() {
+      const q = document.getElementById("homeSearchInput").value.trim();
+      document.getElementById("categoryFilter").value = "All";
+      document.getElementById("searchInput").value = q;
+      renderGK();
+      openTabById("gkSection");
+    }
+
+    function toggleAnswer(idx) {
+      const box = document.getElementById("ans-" + idx);
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function renderGK() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const list = document.getElementById("gkList");
+      list.innerHTML = "";
+
+      const filtered = gkData.filter(item => {
+        const matchCat = cat === "All" || item.category === cat;
+        const matchSearch = item.question.toLowerCase().includes(search) || item.answer.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = "<div class='card'><p>No matching questions found.</p></div>";
+        return;
+      }
+
+      filtered.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="badge">${item.category}</span>
+          <h3>Q${idx + 1}. ${item.question}</h3>
+          <button class="btn" onclick="toggleAnswer(${idx})">Show / Hide Answer</button>
+          <div class="answer" id="ans-${idx}">${item.answer}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+      galleryData.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "info-card";
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" />
+          <div class="info-card-body">
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener">Watch / Read More</a>` : ""}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addGK() {
+      const category = document.getElementById("newCat").value;
+      const question = document.getElementById("newQ").value.trim();
+      const answer = document.getElementById("newA").value.trim();
+      if (!question || !answer) return alert("Please enter both question and answer.");
+
+      gkData.unshift({ category, question, answer });
+      localStorage.setItem("webgujarat_gk_data_v4", JSON.stringify(gkData));
+      document.getElementById("newQ").value = "";
+      document.getElementById("newA").value = "";
+      renderGK();
+      alert("GK Question added!");
+    }
+
+    function addPhotoInfo() {
+      const title = document.getElementById("newTitle").value.trim();
+      const image = document.getElementById("newImg").value.trim() || "https://via.placeholder.com/400x220?text=WebGujarat+Info";
+      const description = document.getElementById("newDesc").value.trim();
+      const link = document.getElementById("newLink").value.trim();
+      if (!title || !description) return alert("Please enter title and information.");
+
+      galleryData.unshift({ title, image, description, link });
+      localStorage.setItem("webgujarat_gallery_data_v2", JSON.stringify(galleryData));
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newImg").value = "";
+      document.getElementById("newDesc").value = "";
+      document.getElementById("newLink").value = "";
+      renderGallery();
+      alert("Photo & Information card added!");
+    }
+
+    renderGK();
+    renderGallery();
+  </script>
+</body>
+</html>
